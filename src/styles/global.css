@@ -188,6 +188,7 @@ button {
    =========================== */
 
 .dx-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 14px;
@@ -199,16 +200,44 @@ button {
   letter-spacing: 0.02em;
   text-transform: uppercase;
   white-space: nowrap;
-  transition: transform 0.35s var(--ease-expo), background-color 0.3s ease, color 0.3s ease;
+  overflow: hidden;
+  transition:
+    transform 0.35s var(--ease-expo),
+    background-color 0.42s var(--ease-expo),
+    color 0.36s var(--ease-expo);
   cursor: pointer;
 }
 
-.dx-btn:hover {
-  transform: translateY(-1px);
+.dx-btn > span:first-child {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.dx-btn:hover > span:first-child {
+  animation: dxBtnLabelRoll 0.44s var(--ease-expo) both;
+}
+
+@keyframes dxBtnLabelRoll {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  38% {
+    transform: translateY(-115%);
+    opacity: 0;
+  }
+  42% {
+    transform: translateY(115%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 .dx-btn:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .dx-btn__icon {
@@ -220,18 +249,25 @@ button {
   border-radius: var(--radius-sm);
   overflow: hidden;
   flex-shrink: 0;
-  transition: transform 0.35s var(--ease-expo);
+  transition:
+    transform 0.48s var(--ease-expo),
+    background-color 0.42s var(--ease-expo),
+    color 0.36s var(--ease-expo);
+}
+
+.dx-btn:hover .dx-btn__icon {
+  transform: rotate(45deg) scale(0.88);
 }
 
 .dx-btn__arrow {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.35s var(--ease-expo);
+  transition: transform 0.48s var(--ease-expo);
 }
 
 .dx-btn:hover .dx-btn__arrow {
-  transform: translate(2px, 2px);
+  transform: rotate(-90deg);
 }
 
 /* Light button (Header CTA) */
@@ -242,6 +278,16 @@ button {
 
 .dx-btn--light .dx-btn__icon {
   background-color: var(--accent);
+  color: var(--bg-dark);
+}
+
+.dx-btn--light:hover {
+  background-color: var(--accent);
+  color: var(--bg-dark);
+}
+
+.dx-btn--light:hover .dx-btn__icon {
+  background-color: var(--bg-page);
   color: var(--bg-dark);
 }
 
@@ -256,18 +302,34 @@ button {
   color: var(--bg-dark);
 }
 
+.dx-btn--dark:hover {
+  background-color: var(--accent);
+  color: var(--bg-dark);
+}
+
+.dx-btn--dark:hover .dx-btn__icon {
+  background-color: var(--bg-page);
+  color: var(--bg-dark);
+}
+
 /* Accent Blue button (Studio Intro Get in touch) */
 .dx-btn--blue {
   background-color: var(--accent);
   color: var(--bg-dark);
 }
 
-.dx-btn--blue:hover {
-  background-color: var(--accent-hover);
-}
-
 .dx-btn--blue .dx-btn__icon {
   background-color: var(--bg-page);
+  color: var(--bg-dark);
+}
+
+.dx-btn--blue:hover {
+  background-color: var(--bg-dark);
+  color: var(--bg-page);
+}
+
+.dx-btn--blue:hover .dx-btn__icon {
+  background-color: var(--accent);
   color: var(--bg-dark);
 }
 

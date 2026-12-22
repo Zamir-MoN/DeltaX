@@ -1,6 +1,7 @@
 import React from 'react';
 import { Hero } from '../components/Hero';
 import { BrandMarquee } from '../components/BrandMarquee';
+import { SectionSwitcher } from '../components/SectionSwitcher';
 import { StudioIntro } from '../components/StudioIntro';
 import { FeaturedWork } from '../components/FeaturedWork';
 import { Services } from '../components/Services';
@@ -16,6 +17,7 @@ export const HomePage: React.FC = () => {
     <main>
       <Hero />
       <BrandMarquee />
+      <SectionSwitcher />
       <StudioIntro />
       <FeaturedWork />
       <Services />
