@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import GradualBlur from './components/GradualBlur';
+import { LiquidTransitionProvider } from './components/LiquidPageTransition';
 import { HomePage } from './pages/HomePage';
 import { WorkPage } from './pages/WorkPage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
@@ -54,49 +55,38 @@ const ScrollManager: React.FC = () => {
 export const App: React.FC = () => {
   return (
     <BrowserRouter>
-      <ScrollManager />
-      <Header />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/work" element={<WorkPage />} />
-        <Route path="/work/:slug" element={<ProjectDetailPage />} />
-        <Route path="/services" element={<ServicesPage />} />
-        <Route path="/studio" element={<StudioPage />} />
-        <Route path="/blogs" element={<BlogsPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/legal" element={<LegalPage />} />
-        <Route path="*" element={<HomePage />} />
-      </Routes>
-      <Footer />
+      <LiquidTransitionProvider>
+        <ScrollManager />
+        <Header />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/work" element={<WorkPage />} />
+          <Route path="/work/:slug" element={<ProjectDetailPage />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/studio" element={<StudioPage />} />
+          <Route path="/blogs" element={<BlogsPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/legal" element={<LegalPage />} />
+          <Route path="*" element={<HomePage />} />
+        </Routes>
+        <Footer />
 
-      {/* Full-website viewport gradual scroll blur (auto-hides at top & footer edges) */}
-      <GradualBlur
-        target="page"
-        position="top"
-        height="4.25rem"
-        strength={1.5}
-        layers={8}
-        curve="bezier"
-        exponential
-        saturation={1.1}
-        tint="rgba(244, 239, 232, 0.12)"
-        autoHide
-        zIndex={80}
-      />
-      <GradualBlur
-        target="page"
-        position="bottom"
-        height="4.75rem"
-        strength={1.75}
-        layers={8}
-        curve="bezier"
-        exponential
-        saturation={1.15}
-        tint="rgba(244, 239, 232, 0.14)"
-        autoHide
-        showOnScroll
-        zIndex={80}
-      />
+        {/* Bottom viewport gradual scroll blur (appears while scrolling, hides at top & footer) */}
+        <GradualBlur
+          target="page"
+          position="bottom"
+          height="4.75rem"
+          strength={1.75}
+          layers={8}
+          curve="bezier"
+          exponential
+          saturation={1.15}
+          tint="rgba(244, 239, 232, 0.14)"
+          autoHide
+          showOnScroll
+          zIndex={80}
+        />
+      </LiquidTransitionProvider>
     </BrowserRouter>
   );
 };

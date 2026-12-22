@@ -1,0 +1,29 @@
+.liquid-page-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.36s var(--ease-expo);
+}
+
+.liquid-page-overlay--active {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+
+.liquid-page-overlay--fading {
+  opacity: 0;
+  visibility: visible;
+  transition: opacity 0.38s var(--ease-expo);
+}
+
+.liquid-page-overlay__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}

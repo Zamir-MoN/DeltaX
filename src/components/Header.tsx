@@ -2,11 +2,20 @@ import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { NAV_LINKS } from '../data/siteData';
 import { ArrowDownRightIcon, DeltaXAsterisk } from './Icons';
+import { useLiquidTransition } from './LiquidPageTransition';
 import './Header.css';
 
 export const Header: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
+  const { navigateWithLiquid } = useLiquidTransition();
+
+  const handleLiquidNav = (to: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    setMenuOpen(false);
+    navigateWithLiquid(to);
+  };
 
   useEffect(() => {
     setMenuOpen(false);
@@ -31,7 +40,12 @@ export const Header: React.FC = () => {
     <>
       <header className="site-header" role="banner">
         <nav className="site-header__bar" aria-label="Main navigation">
-          <Link to="/" className="site-header__brand" aria-label="Delta X Home">
+          <Link
+            to="/"
+            className="site-header__brand"
+            aria-label="Delta X Home"
+            onClick={handleLiquidNav('/')}
+          >
             <DeltaXAsterisk size={20} color="#008ee6" />
             <span>Delta X</span>
           </Link>
@@ -41,6 +55,7 @@ export const Header: React.FC = () => {
               <NavLink
                 key={item.to}
                 to={item.to}
+                onClick={handleLiquidNav(item.to)}
                 className={({ isActive }) =>
                   `site-header__link${isActive ? ' active' : ''}`
                 }
@@ -79,12 +94,17 @@ export const Header: React.FC = () => {
         aria-hidden={!menuOpen}
       >
         <div className="mobile-menu__links">
-          <Link to="/" className="mobile-menu__link">
+          <Link to="/" className="mobile-menu__link" onClick={handleLiquidNav('/')}>
             <span>Home</span>
             <ArrowDownRightIcon size={22} />
           </Link>
           {NAV_LINKS.map((item) => (
-            <Link key={item.to} to={item.to} className="mobile-menu__link">
+            <Link
+              key={item.to}
+              to={item.to}
+              className="mobile-menu__link"
+              onClick={handleLiquidNav(item.to)}
+            >
               <span>{item.label}</span>
               <ArrowDownRightIcon size={22} />
             </Link>
