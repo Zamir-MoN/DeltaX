@@ -1,0 +1,48 @@
+.final-cta {
+  background: var(--bg-page);
+  padding: 120px 0 132px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.final-cta__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.final-cta__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.88;
+}
+
+.final-cta__line-wrap {
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.final-cta__line {
+  display: inline-block;
+  color: var(--text-primary);
+}
+
+.final-cta__line--accent {
+  color: var(--accent);
+}
+
+.final-cta__btn {
+  margin-top: 12px;
+}
+
+@media (max-width: 809px) {
+  .final-cta {
+    padding: 76px 0 84px;
+  }
+
+  .final-cta__inner {
+    gap: 18px;
+  }
+}

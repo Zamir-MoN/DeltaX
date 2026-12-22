@@ -1,0 +1,78 @@
+:root {
+  /* Core Palette — exact tokens extracted from deltaxstudio.framer.website */
+  --bg-page: #f4efe8;
+  --bg-dark: #0b0b0b;
+  --bg-surface-dark: #151515;
+  --accent: #008ee6;
+  --accent-hover: #007ecc;
+  --accent-orange: #ff4d1d;
+  --accent-ember: #5a1206;
+  --accent-char: #1e0601;
+
+  /* Text Colors */
+  --text-primary: #0b0b0b;
+  --text-inverse: #f4efe8;
+  --text-muted: #7d7870;
+  --text-eyebrow: #6b6a66;
+  --text-dark-muted: #b5aea4;
+  --text-inverse-72: rgba(241, 238, 231, 0.72);
+  --text-inverse-55: rgba(244, 239, 232, 0.55);
+  --text-primary-45: rgba(11, 11, 11, 0.45);
+  --text-primary-55: rgba(11, 11, 11, 0.55);
+
+  /* Surfaces & Overlays */
+  --white: #ffffff;
+  --black: #000000;
+  --glass-nav: rgba(11, 11, 11, 0.86);
+  --glass-badge: rgba(11, 11, 11, 0.55);
+  --glass-chip: rgba(244, 239, 232, 0.08);
+  --glass-pill-dark: rgba(244, 239, 232, 0.08);
+
+  /* Borders */
+  --border-light: rgba(12, 12, 12, 0.12);
+  --border-light-strong: rgba(12, 12, 12, 0.22);
+  --border-dark: rgba(244, 239, 232, 0.14);
+  --border-dark-subtle: rgba(244, 239, 232, 0.08);
+  --border-inverse-35: rgba(244, 239, 232, 0.35);
+  --border-inverse-50: rgba(244, 239, 232, 0.5);
+
+  /* Typography Families */
+  --font-display: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hand: 'Kalam', cursive;
+
+  /* Spacing & Layout */
+  --gutter-card: 12px;
+  --gutter-page: 40px;
+  --max-width-page: 1520px;
+  --header-height: 68px;
+
+  /* Radii */
+  --radius-2xl: 24px;
+  --radius-xl: 20px;
+  --radius-lg: 14px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --radius-chip: 7px;
+  --radius-pill: 999px;
+
+  /* Easing */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.25, 0.64, 1);
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --gutter-page: 28px;
+  }
+}
+
+@media (max-width: 809px) {
+  :root {
+    --gutter-card: 10px;
+    --gutter-page: 20px;
+    --header-height: 60px;
+  }
+}

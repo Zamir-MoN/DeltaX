@@ -1,0 +1,206 @@
+.recognition-section {
+  background: var(--bg-page);
+  padding: 64px 0 88px;
+}
+
+.recognition-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 44px;
+  flex-wrap: wrap;
+}
+
+.recognition-header__left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.recognition-header__note {
+  color: var(--text-eyebrow);
+  padding-bottom: 6px;
+}
+
+.recognition-table {
+  position: relative;
+  border-top: 1px solid var(--border-light);
+}
+
+.recognition-row {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.1fr 1.2fr 0.85fr 0.35fr;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border-light);
+  transition: border-color 0.3s ease;
+}
+
+.recognition-row--head {
+  padding: 14px 0;
+  color: var(--text-eyebrow);
+}
+
+.recognition-row--link:hover,
+.recognition-row--active {
+  border-bottom-color: var(--text-primary);
+}
+
+.recognition-row--link:hover .recognition-roll__inner,
+.recognition-row--active .recognition-roll__inner {
+  transform: translateY(-50%);
+}
+
+.recognition-row--link:hover .recognition-cell,
+.recognition-row--active .recognition-cell,
+.recognition-row--link:hover .recognition-year,
+.recognition-row--active .recognition-year {
+  color: var(--text-primary);
+}
+
+.recognition-roll {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: 1.2em;
+}
+
+.recognition-roll__inner {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.42s var(--ease-expo);
+}
+
+.recognition-roll__text {
+  display: block;
+  height: 1.2em;
+  line-height: 1.2em;
+  color: var(--text-primary);
+}
+
+.recognition-roll__text--accent {
+  color: var(--accent);
+}
+
+.recognition-cell {
+  color: var(--text-muted);
+  transition: color 0.3s ease;
+}
+
+.recognition-year {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-muted);
+  transition: color 0.3s ease;
+}
+
+/* Floating tilted hover preview card */
+.recognition-preview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 300px;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.55s var(--ease-smooth);
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+
+.recognition-preview--visible {
+  opacity: 1;
+}
+
+.recognition-preview__media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg-dark);
+  box-shadow: 0 24px 52px rgba(11, 11, 11, 0.28);
+}
+
+.recognition-preview__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.5s var(--ease-smooth), transform 0.75s var(--ease-expo);
+}
+
+.recognition-preview__img--active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.recognition-preview__badge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2;
+  padding: 6px 11px;
+  border-radius: 7px;
+  background: rgba(11, 11, 11, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--bg-page);
+  white-space: nowrap;
+}
+
+@media (hover: none), (max-width: 809px) {
+  .recognition-preview {
+    display: none;
+  }
+}
+
+@media (max-width: 809px) {
+  .recognition-section {
+    padding: 48px 0 64px;
+  }
+
+  .recognition-row--head {
+    display: none;
+  }
+
+  .recognition-row {
+    grid-template-columns: 1fr auto;
+    gap: 6px 16px;
+    padding: 18px 0;
+  }
+
+  .recognition-row__project {
+    grid-column: 1;
+  }
+
+  .recognition-year {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .recognition-row__recognition {
+    grid-column: 1 / -1;
+  }
+
+  .recognition-row__category {
+    grid-column: 1 / -1;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+}

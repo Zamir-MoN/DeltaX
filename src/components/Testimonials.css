@@ -1,0 +1,181 @@
+.testimonials-section {
+  background: var(--bg-page);
+  padding: 96px 0 96px;
+}
+
+.testimonials-header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 52px;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+  gap: 64px;
+  align-items: stretch;
+}
+
+.testimonial-portrait {
+  position: relative;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  height: 600px;
+  background: var(--bg-dark);
+}
+
+.testimonial-portrait__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.6s var(--ease-smooth), transform 0.8s var(--ease-expo);
+}
+
+.testimonial-portrait__img--active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.testimonial-counter {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  z-index: 2;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--glass-badge);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--bg-page);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.testimonial-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 10px 0 0;
+}
+
+.testimonial-quote-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  animation: quoteSwap 0.5s var(--ease-expo);
+}
+
+@keyframes quoteSwap {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.testimonial-quote {
+  color: var(--text-primary);
+  max-width: 680px;
+}
+
+.testimonial-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-light);
+  flex-wrap: wrap;
+}
+
+.testimonial-author {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.testimonial-author__name {
+  color: var(--text-primary);
+}
+
+.testimonial-author__role {
+  color: var(--text-eyebrow);
+}
+
+.testimonial-thumbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.testimonial-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 2px solid transparent;
+  padding: 0;
+  opacity: 0.45;
+  transition: opacity 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease-expo);
+}
+
+.testimonial-thumb:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.testimonial-thumb--active {
+  opacity: 1;
+  border-color: var(--accent);
+}
+
+.testimonial-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+@media (max-width: 1199px) {
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .testimonial-portrait {
+    height: 440px;
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 809px) {
+  .testimonials-section {
+    padding: 64px 0 64px;
+  }
+
+  .testimonials-header {
+    margin-bottom: 32px;
+  }
+
+  .testimonial-portrait {
+    height: 360px;
+    border-radius: 20px;
+  }
+
+  .testimonial-thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+}
