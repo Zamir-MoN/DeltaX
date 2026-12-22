@@ -1,52 +1,69 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { BLOGS, type BlogItem } from '../data/siteData';
 import { FinalCTA } from '../components/FinalCTA';
-import { ArrowDownRightIcon } from '../components/Icons';
+import ScrollStartReveal from '../components/ScrollStartReveal';
+import SubpageHero from '../components/SubpageHero';
 import './SubPages.css';
 
 export const BlogsPage: React.FC = () => {
   const [selected, setSelected] = useState<BlogItem | null>(null);
 
+  useEffect(() => {
+    if (!selected) return;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelected(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [selected]);
+
   return (
     <main>
-      <section className="subpage-hero">
-        <div className="container">
-          <p className="eyebrow subpage-hero__eyebrow">[ Journal &amp; notes ]</p>
-          <h1 className="t-studio-h1 subpage-hero__title">
-            Blogs<span className="accent-dot">.</span>
-          </h1>
-          <p className="t-body subpage-hero__desc">
-            Notes on strategy, identity, motion and running a small studio, written
-            by the people doing the work.
-          </p>
-        </div>
-      </section>
+      <SubpageHero
+        eyebrow="[ Blog & insights ]"
+        title="Blogs"
+        description="Notes on strategy, identity, motion and running a small studio — written by the people doing the work."
+        meta={['Brand', 'Web', 'Motion']}
+        scrollLabel="(Scroll ↓)"
+        scrollTargetId="blogs-grid"
+      />
 
-      <section className="container">
-        <div className="blogs-grid">
-          {BLOGS.map((post) => (
-            <button
-              key={post.slug}
-              type="button"
-              className="blog-card"
-              onClick={() => setSelected(post)}
-            >
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                <div className="blog-card__meta t-mono">
-                  <span>{post.category}</span>
-                  <span>{post.date} · {post.readTime}</span>
+      <section id="blogs-grid" className="blogs-section">
+        <ScrollStartReveal className="svc-shell">
+          <div className="blogs-grid">
+            {BLOGS.map((post) => (
+              <button
+                key={post.slug}
+                type="button"
+                className="blog-card"
+                onClick={() => setSelected(post)}
+              >
+                <div className="blog-card__media">
+                  <img
+                    src={post.image}
+                    alt={post.title}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="blog-card__badge">{post.category}</span>
                 </div>
-                <h2 className="t-card-h5">{post.title}</h2>
-                <p className="t-body-sm" style={{ color: 'var(--text-muted)' }}>
-                  {post.excerpt}
-                </p>
-              </div>
-              <span className="t-mono" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, color: 'var(--accent)' }}>
-                Read article <ArrowDownRightIcon size={13} />
-              </span>
-            </button>
-          ))}
-        </div>
+
+                <div className="blog-card__body">
+                  <div className="blog-card__meta">
+                    <span>{post.date}</span>
+                    <span>—</span>
+                    <span>{post.readTime}</span>
+                  </div>
+                  <h2 className="blog-card__title">{post.title}</h2>
+                </div>
+              </button>
+            ))}
+          </div>
+        </ScrollStartReveal>
       </section>
 
       {selected && (
@@ -58,8 +75,8 @@ export const BlogsPage: React.FC = () => {
           onClick={() => setSelected(null)}
         >
           <div className="blog-article-sheet" onClick={(e) => e.stopPropagation()}>
-            <div className="blog-card__meta t-mono">
-              <span>{selected.category} · {selected.date}</span>
+            <div className="blog-article-sheet__top t-mono">
+              <span>{selected.category} · {selected.date} · {selected.readTime}</span>
               <button
                 type="button"
                 className="filter-pill"
@@ -68,7 +85,10 @@ export const BlogsPage: React.FC = () => {
                 Close ×
               </button>
             </div>
-            <h2 id="blog-modal-title" className="t-section-h2">
+            <div className="blog-article-sheet__media">
+              <img src={selected.image} alt={selected.title} />
+            </div>
+            <h2 id="blog-modal-title" className="t-section-h2" style={{ fontSize: 'clamp(28px, 3.2vw, 44px)' }}>
               {selected.title}
             </h2>
             {selected.content.map((para, i) => (

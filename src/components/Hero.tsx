@@ -8,6 +8,8 @@ import './Hero.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const HERO_WORDMARK_CHARS = Array.from('Delta X');
+
 export const Hero: React.FC = () => {
   const heroRef = useRef<HTMLElement | null>(null);
 
@@ -52,10 +54,21 @@ export const Hero: React.FC = () => {
           0.48
         )
         .fromTo(
-          '.hero__wordmark-anim',
-          { yPercent: 35, opacity: 0 },
-          { yPercent: 0, opacity: 1, duration: 1.05, stagger: 0.08 },
-          0.36
+          '.hero__char',
+          {
+            yPercent: 100,
+            opacity: 0,
+            willChange: 'transform, opacity',
+          },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.72,
+            stagger: 0.055,
+            ease: 'expo.out',
+            clearProps: 'transform,opacity,willChange',
+          },
+          0.32
         );
 
       // Subtle scroll parallax on mega wordmark
@@ -141,8 +154,20 @@ export const Hero: React.FC = () => {
         </div>
 
         <div className="hero__wordmark-wrap" aria-label="Delta X">
-          <span className="hero__wordmark hero__wordmark-anim">Delta X</span>
-          <span className="hero__reg hero__wordmark-anim" aria-hidden="true">®</span>
+          <span className="hero__wordmark" aria-hidden="true">
+            {HERO_WORDMARK_CHARS.map((ch, idx) =>
+              ch === ' ' ? (
+                <span key={`sp-${idx}`} className="hero__space">
+                  {' '}
+                </span>
+              ) : (
+                <span key={`${ch}-${idx}`} className="hero__char">
+                  {ch}
+                </span>
+              )
+            )}
+          </span>
+          <span className="hero__reg" aria-hidden="true">®</span>
         </div>
       </div>
     </section>

@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { PROJECTS } from '../data/siteData';
 import { FinalCTA } from '../components/FinalCTA';
 import { ArrowDownRightIcon } from '../components/Icons';
+import MaskRiseTitle from '../components/MaskRiseTitle';
 import './SubPages.css';
 
 export const ProjectDetailPage: React.FC = () => {
@@ -18,10 +19,7 @@ export const ProjectDetailPage: React.FC = () => {
           <p className="eyebrow subpage-hero__eyebrow">
             [ {project.client} — {project.year} ]
           </p>
-          <h1 className="t-section-h1 subpage-hero__title">
-            {project.title}
-            <span className="accent-dot">.</span>
-          </h1>
+          <MaskRiseTitle text={project.title} className="t-section-h1 subpage-hero__title" />
           <p className="t-intro-p" style={{ maxWidth: 820 }}>
             {project.summary}
           </p>

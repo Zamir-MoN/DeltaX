@@ -1,38 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React, { useRef, useState } from 'react';
 import { TESTIMONIALS } from '../data/siteData';
+import AnimatedContent from './AnimatedContent';
 import './Testimonials.css';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export const Testimonials: React.FC = () => {
   const [active, setActive] = useState(0);
-  const sectionRef = useRef<HTMLElement | null>(null);
   const touchStartX = useRef<number | null>(null);
   const current = TESTIMONIALS[active];
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from('.test-reveal', {
-        y: 32,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.08,
-        ease: 'expo.out',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 78%',
-          once: true,
-        },
-      });
-    }, el);
-
-    return () => ctx.revert();
-  }, []);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
@@ -54,20 +28,19 @@ export const Testimonials: React.FC = () => {
   return (
     <section
       className="testimonials-section"
-      ref={sectionRef}
       id="testimonials"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
       <div className="container">
-        <div className="testimonials-header">
-          <p className="eyebrow test-reveal">[ Testimonials ]</p>
-          <h2 className="t-section-h2 test-reveal">
+        <AnimatedContent className="testimonials-header" distance={40} duration={0.85} stagger={0.08} ease="expo.out" threshold={0.1}>
+          <p className="eyebrow">[ Testimonials ]</p>
+          <h2 className="t-section-h2">
             Don’t take our word for it<span className="accent-dot">*</span>
           </h2>
-        </div>
+        </AnimatedContent>
 
-        <div className="testimonials-grid test-reveal">
+        <AnimatedContent className="testimonials-grid" distance={48} duration={0.9} stagger={0.12} ease="power3.out" threshold={0.08}>
           <div className="testimonial-portrait">
             {TESTIMONIALS.map((item, idx) => (
               <img
@@ -113,7 +86,7 @@ export const Testimonials: React.FC = () => {
               </div>
             </div>
           </div>
-        </div>
+        </AnimatedContent>
       </div>
     </section>
   );

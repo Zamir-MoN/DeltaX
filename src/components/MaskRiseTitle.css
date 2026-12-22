@@ -1,0 +1,31 @@
+.mask-rise {
+  user-select: text;
+}
+
+.mask-rise__word {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.mask-rise__word-mask {
+  display: inline-flex;
+  align-items: baseline;
+  overflow: hidden;
+  padding-top: 0.09em;
+  margin-top: -0.09em;
+  padding-bottom: 0.22em;
+  margin-bottom: -0.22em;
+  padding-right: 0.05em;
+  margin-right: -0.05em;
+}
+
+.mask-rise__char {
+  display: inline-block;
+  pointer-events: none;
+}
+
+.mask-rise__dot {
+  display: inline-block;
+  pointer-events: none;
+}

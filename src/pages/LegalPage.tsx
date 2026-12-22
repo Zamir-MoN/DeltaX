@@ -1,32 +1,22 @@
-import React, { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import React from 'react';
+import ScrollStartReveal from '../components/ScrollStartReveal';
+import SubpageHero from '../components/SubpageHero';
 import './SubPages.css';
 
 export const LegalPage: React.FC = () => {
-  const { hash } = useLocation();
-
-  useEffect(() => {
-    if (hash) {
-      const target = document.getElementById(hash.replace('#', ''));
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, [hash]);
-
   return (
     <main>
-      <section className="subpage-hero">
-        <div className="container">
-          <p className="eyebrow subpage-hero__eyebrow">[ Policies ]</p>
-          <h1 className="t-studio-h1 subpage-hero__title">
-            Legal<span className="accent-dot">.</span>
-          </h1>
-          <p className="t-body subpage-hero__desc">
-            Privacy policy, terms and cookie information for Delta X Studio.
-          </p>
-        </div>
-      </section>
+      <SubpageHero
+        eyebrow="[ Policies ]"
+        title="Legal"
+        description="Privacy policy, terms and cookie information for Delta X Studio."
+        meta={['Privacy', 'Terms', 'Cookies']}
+        scrollLabel="(Scroll ↓)"
+        scrollTargetId="legal-content"
+      />
 
-      <section className="container legal-stack">
+      <section id="legal-content" className="container" style={{ paddingTop: 8 }}>
+        <ScrollStartReveal className="legal-stack">
         <article id="privacy" className="legal-block">
           <h2 className="t-item-h6">Privacy Policy</h2>
           <p className="t-body" style={{ color: 'var(--text-muted)' }}>
@@ -55,6 +45,7 @@ export const LegalPage: React.FC = () => {
             performance.
           </p>
         </article>
+        </ScrollStartReveal>
       </section>
     </main>
   );

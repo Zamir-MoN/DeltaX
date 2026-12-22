@@ -20,12 +20,15 @@ export interface ServiceItem {
   title: string;
   caption: string;
   description: string;
+  longDescription: string;
   tags: string[];
   price: string;
   image: string;
   alt: string;
   deliverables: string[];
   timeline: string;
+  idealFor: string;
+  ctaLabel: string;
 }
 
 export interface ProcessStep {
@@ -67,6 +70,7 @@ export interface BlogItem {
   category: string;
   date: string;
   readTime: string;
+  image: string;
   excerpt: string;
   content: string[];
 }
@@ -195,17 +199,23 @@ export const SERVICES: ServiceItem[] = [
     caption: '01 — Brand Strategy',
     description:
       'Positioning, naming direction and a brand platform your whole team can repeat in one breath.',
+    longDescription:
+      'Every strong mark starts with a clear point of view. We run workshops with your team, talk to your customers and audit the market honestly, then distil everything into one sharp direction you can own.',
     tags: ['Research', 'Positioning', 'Naming', 'Platform'],
     price: 'From $4,000',
     image: '/images/UxnGdEUG8AetSbSZnyFmrBpbA4.png',
     alt: 'Brand strategy packaging presentation',
     deliverables: [
-      'Stakeholder interviews & competitive audit',
-      'Market tension & positioning thesis',
-      'Naming direction & tagline territory',
-      'One-page brand platform & messaging matrix',
+      'Orientation workshops',
+      'Customer and market research',
+      'Positioning and brand idea',
+      'Naming direction',
+      'Messaging and tone of voice',
+      'Brand platform document',
     ],
-    timeline: '2 — 3 weeks',
+    timeline: '2–4 weeks',
+    idealFor: 'New ventures, rebrands, mergers',
+    ctaLabel: 'Start with strategy',
   },
   {
     id: 'visual-identity',
@@ -213,18 +223,24 @@ export const SERVICES: ServiceItem[] = [
     title: 'Visual Identity',
     caption: '02 — Visual Identity',
     description:
-      'Logo, type, colour and image language, built as a living system and delivered as a toolkit.',
+      'Logo, type, colour and image language, built as a living system your team can actually use.',
+    longDescription:
+      'We turn the strategy into a visual system that works everywhere, from a favicon to a billboard. Two bold routes, one chosen and pushed hard, then delivered as a toolkit rather than a PDF nobody opens.',
     tags: ['Logo', 'Typography', 'Colour', 'Guidelines', 'Toolkit'],
     price: 'From $6,500',
     image: '/images/dKdiMr5cvea84qY7CfEsn8LXt0o.png',
     alt: 'Visual identity packaging close-up',
     deliverables: [
-      'Two distinct conceptual routes',
-      'Primary wordmark, symbol & lockup grid',
-      'Typography, colour & art direction rules',
-      'Living Figma toolkit & brand guidelines',
+      'Logo and mark system',
+      'Typography and colour palette',
+      'Art direction and imagery',
+      'Iconography and graphic devices',
+      'Brand guidelines',
+      'Ready-to-use templates',
     ],
-    timeline: '4 — 6 weeks',
+    timeline: '4–6 weeks',
+    idealFor: 'Launches, repositioning, growing teams',
+    ctaLabel: 'Book visual identity',
   },
   {
     id: 'web-design-dev',
@@ -232,18 +248,24 @@ export const SERVICES: ServiceItem[] = [
     title: 'Web Design & Dev',
     caption: '03 — Web Design & Dev',
     description:
-      'Award-ready Framer sites with motion baked in. Your team edits everything after launch.',
+      'Award-ready Framer sites with motion baked in, plus a tidy CMS your team edits after launch.',
+    longDescription:
+      'We design and build fast, accessible websites in Framer. Every page is made from reusable components and styles, so your team can publish updates confidently long after we hand over.',
     tags: ['UX', 'UI', 'Framer', 'CMS', 'SEO'],
     price: 'From $8,000',
     image: '/images/wp4bohpiYbPLHswhZv2Zu2wCI.webp',
     alt: 'Web design interface showcase',
     deliverables: [
-      'Information architecture & wireframes',
-      'Custom responsive UI & interaction design',
-      'Motion-first production build & CMS setup',
-      'Performance, SEO & team handover training',
+      'UX strategy and sitemap',
+      'Wireframes and UI design',
+      'Framer build and interactions',
+      'CMS setup and content structure',
+      'SEO and performance basics',
+      'Handover training',
     ],
-    timeline: '5 — 7 weeks',
+    timeline: '4–8 weeks',
+    idealFor: 'Launches, redesigns, campaign sites',
+    ctaLabel: 'Plan your website',
   },
   {
     id: 'motion-systems',
@@ -251,18 +273,24 @@ export const SERVICES: ServiceItem[] = [
     title: 'Motion Systems',
     caption: '04 — Motion Systems',
     description:
-      'Motion principles, launch films and social kits that make the brand feel alive everywhere.',
+      'Motion principles, launch films and social kits that make the brand feel alive on every screen.',
+    longDescription:
+      'Motion is often the first thing people notice. We define how your brand moves in plain rules, then build the films, templates and UI specs that keep every screen consistent.',
     tags: ['Motion Identity', 'Launch Film', 'Social Kit'],
     price: 'From $5,000',
     image: '/images/vh9j6NvicXH3gUxLGGMnUAgJEA.png',
     alt: 'Motion systems kinetic trails visual',
     deliverables: [
-      'Motion principles & easing specification',
-      'Logo reveals & UI micro-interactions',
-      '30–60s launch film direction & edit',
-      'Modular social & campaign motion templates',
+      'Motion principles',
+      'Animated logo',
+      'Launch film',
+      'Social and ad templates',
+      'UI motion specs',
+      'After Effects and Framer file libraries',
     ],
-    timeline: '3 — 5 weeks',
+    timeline: '3–6 weeks',
+    idealFor: 'Product launches, campaigns, app brands',
+    ctaLabel: 'Bring it to life',
   },
 ];
 
@@ -453,9 +481,10 @@ export const BLOGS: BlogItem[] = [
   {
     slug: 'why-your-logo-is-the-least-interesting-part-of-your-brand',
     title: 'Why your logo is the least interesting part of your brand',
-    category: 'Identity',
-    date: 'Feb 2026',
-    readTime: '5 min read',
+    category: 'Essay',
+    date: 'Oct 2026',
+    readTime: '3 min',
+    image: '/images/ePuIceyuXYBa6VqKngiCQbbuXA.jpg',
     excerpt:
       'A logo is a signature, not a personality. The parts of a brand people actually remember live somewhere else.',
     content: [
@@ -468,8 +497,9 @@ export const BLOGS: BlogItem[] = [
     slug: 'two-routes-one-winner-how-we-present-identity-concepts',
     title: 'Two routes, one winner: how we present identity concepts',
     category: 'Process',
-    date: 'Jan 2026',
-    readTime: '4 min read',
+    date: 'Sep 2026',
+    readTime: '2 min',
+    image: '/images/pdpxFZpxMLPEWPD9bIyR6ezm3A.jpg',
     excerpt:
       'Why we show clients exactly two directions, and what happens after they pick one.',
     content: [
@@ -482,8 +512,9 @@ export const BLOGS: BlogItem[] = [
     slug: 'brands-that-move-writing-motion-principles-your-team-will-use',
     title: 'Brands that move: writing motion principles your team will use',
     category: 'Motion',
-    date: 'Dec 2025',
-    readTime: '6 min read',
+    date: 'Aug 2026',
+    readTime: '2 min',
+    image: '/images/S3wVPqkXEyvxFE18J5LsRlYWMRY.jpg',
     excerpt:
       'Motion guidelines often sit unread in a PDF. Here is how we write rules teams actually follow.',
     content: [
@@ -496,8 +527,9 @@ export const BLOGS: BlogItem[] = [
     slug: 'the-case-for-a-smaller-colour-palette',
     title: 'The case for a smaller colour palette',
     category: 'Design',
-    date: 'Nov 2025',
-    readTime: '4 min read',
+    date: 'Jul 2026',
+    readTime: '2 min',
+    image: '/images/YoXOoVe9VR1VDQsGsgNyszYFUA.jpg',
     excerpt:
       'Fewer colours make a stronger brand. A short case for doing more with less.',
     content: [
@@ -509,8 +541,9 @@ export const BLOGS: BlogItem[] = [
     slug: 'what-we-learned-shipping-140-brands',
     title: 'What we learned shipping 140 brands',
     category: 'Studio',
-    date: 'Oct 2025',
-    readTime: '7 min read',
+    date: 'Jun 2026',
+    readTime: '2 min',
+    image: '/images/CQie5qA3MSI5z3YjSNJweTS4.jpg',
     excerpt:
       'Notes from a decade of launches: what still surprises us and what we stopped doing.',
     content: [
@@ -522,8 +555,9 @@ export const BLOGS: BlogItem[] = [
     slug: 'framer-for-brand-teams-a-practical-handover-guide',
     title: 'Framer for brand teams: a practical handover guide',
     category: 'Web',
-    date: 'Sep 2025',
-    readTime: '5 min read',
+    date: 'May 2026',
+    readTime: '2 min',
+    image: '/images/BERVc107zbek6HKRfH9TI3QEk.jpg',
     excerpt:
       'How we hand a Framer site over so the client’s team can edit it with confidence.',
     content: [
@@ -549,7 +583,7 @@ export const FOOTER_LEGAL = [
 ];
 
 export const FOOTER_SOCIALS = [
-  { label: 'Framer', href: 'https://www.framer.com' },
-  { label: 'Contra', href: 'https://contra.com' },
+  { label: 'YouTube', href: 'https://www.youtube.com' },
+  { label: 'Instagram', href: 'https://www.instagram.com' },
   { label: 'X', href: 'https://x.com' },
 ];

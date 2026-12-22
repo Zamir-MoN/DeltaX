@@ -65,9 +65,12 @@
   padding: 4px 0;
 }
 
-.site-header__link:hover,
-.site-header__link.active {
+.site-header__link:hover {
   color: var(--white);
+}
+
+.site-header__link.active {
+  color: var(--accent);
 }
 
 .site-header__link::after {
@@ -83,10 +86,13 @@
   transition: transform 0.35s var(--ease-expo);
 }
 
-.site-header__link:hover::after,
-.site-header__link.active::after {
+.site-header__link:hover::after {
   transform: scaleX(1);
   transform-origin: left;
+}
+
+.site-header__link.active::after {
+  transform: scaleX(0);
 }
 
 .site-header__actions {

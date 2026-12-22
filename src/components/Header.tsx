@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { NAV_LINKS } from '../data/siteData';
 import { ArrowDownRightIcon, DeltaXAsterisk } from './Icons';
 import { useLiquidTransition } from './LiquidPageTransition';
+import { scrollToTopSmooth } from '../utils/smoothScroll';
 import './Header.css';
 
 export const Header: React.FC = () => {
@@ -14,6 +15,10 @@ export const Header: React.FC = () => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
     setMenuOpen(false);
+    if (pathname === to) {
+      scrollToTopSmooth();
+      return;
+    }
     navigateWithLiquid(to);
   };
 

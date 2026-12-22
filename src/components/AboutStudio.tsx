@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FOUNDER_DATA, STUDIO_STATS } from '../data/siteData';
+import AnimatedContent from './AnimatedContent';
 import './AboutStudio.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -16,19 +17,6 @@ export const AboutStudio: React.FC = () => {
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const ctx = gsap.context(() => {
-      gsap.from('.about-reveal', {
-        y: 36,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.1,
-        ease: 'expo.out',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 76%',
-          once: true,
-        },
-      });
-
       // Count-up animation triggered once on scroll
       const obj = { p: 0 };
       ScrollTrigger.create({
@@ -54,21 +42,21 @@ export const AboutStudio: React.FC = () => {
   return (
     <section className="about-section" ref={sectionRef} id="studio">
       <div className="about-shell">
-        <div className="about-header">
-          <p className="eyebrow eyebrow--muted-dark about-reveal">[ About us ]</p>
+        <AnimatedContent className="about-header" distance={40} duration={0.85} stagger={0.08} ease="expo.out" threshold={0.1}>
+          <p className="eyebrow eyebrow--muted-dark">[ About us ]</p>
           <div className="about-header__row">
-            <h2 className="t-section-h2 about-reveal">
+            <h2 className="t-section-h2">
               Small team. Big footprint<span className="accent-dot">.</span>
             </h2>
-            <p className="t-mono about-header__meta about-reveal">
+            <p className="t-mono about-header__meta">
               Est. 2014 — Lisbon / Remote
             </p>
           </div>
-        </div>
+        </AnimatedContent>
 
-        <div className="about-grid">
+        <AnimatedContent className="about-grid" distance={48} duration={0.9} stagger={0.1} scale={0.985} ease="power3.out" threshold={0.08}>
           {/* Card 1: Stats */}
-          <div className="about-card about-stats about-reveal">
+          <div className="about-card about-stats">
             {STUDIO_STATS.map((stat, idx) => (
               <div className="about-stat" key={stat.label}>
                 <p className="t-section-h2 about-stat__num">
@@ -81,7 +69,7 @@ export const AboutStudio: React.FC = () => {
           </div>
 
           {/* Card 2: Interactive Polaroid Flip Card */}
-          <div className="about-card about-polaroid-cell about-reveal">
+          <div className="about-card about-polaroid-cell">
             <div
               className="polaroid-stage"
               role="button"
@@ -119,7 +107,7 @@ export const AboutStudio: React.FC = () => {
           </div>
 
           {/* Card 3: Studio Info */}
-          <div className="about-card about-info about-reveal">
+          <div className="about-card about-info">
             <div className="about-info__top">
               <h3 className="t-card-h5 about-info__heading">
                 {FOUNDER_DATA.locationHeading}
@@ -138,7 +126,7 @@ export const AboutStudio: React.FC = () => {
               <p className="t-mono about-info__role">{FOUNDER_DATA.role}</p>
             </div>
           </div>
-        </div>
+        </AnimatedContent>
       </div>
     </section>
   );

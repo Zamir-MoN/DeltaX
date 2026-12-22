@@ -1,64 +1,31 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PROJECTS } from '../data/siteData';
 import { ArrowDownRightIcon } from './Icons';
 import { ProjectCard } from './ProjectCard';
+import AnimatedContent from './AnimatedContent';
 import './FeaturedWork.css';
 
-gsap.registerPlugin(ScrollTrigger);
-
 export const FeaturedWork: React.FC = () => {
-  const ref = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from('.fw-head-reveal', {
-        y: 32,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.08,
-        ease: 'expo.out',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 80%',
-          once: true,
-        },
-      });
-
-      gsap.from('.fw-card-reveal', {
-        y: 44,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.09,
-        ease: 'expo.out',
-        scrollTrigger: {
-          trigger: '.featured-work__grid',
-          start: 'top 82%',
-          once: true,
-        },
-      });
-    }, el);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section className="featured-work" ref={ref} id="work">
+    <section className="featured-work" id="work">
       <div className="container">
-        <div className="featured-work__header">
+        <AnimatedContent
+          className="featured-work__header"
+          distance={40}
+          duration={0.85}
+          stagger={0.08}
+          ease="expo.out"
+          threshold={0.1}
+        >
           <div className="featured-work__left">
-            <p className="eyebrow fw-head-reveal">[ Selected work — 2024/26 ]</p>
-            <h2 className="t-section-h1 fw-head-reveal">
+            <p className="eyebrow">[ Selected work — 2024/26 ]</p>
+            <h2 className="t-section-h1">
               Featured work<span className="accent-dot">.</span>
             </h2>
           </div>
 
-          <div className="featured-work__right fw-head-reveal">
+          <div className="featured-work__right">
             <p className="t-body-sm featured-work__desc">
               Identity systems, product launches and motion-first websites for founders
               who refuse to blend in.
@@ -72,14 +39,22 @@ export const FeaturedWork: React.FC = () => {
               </span>
             </Link>
           </div>
-        </div>
+        </AnimatedContent>
       </div>
 
-      <div className="featured-work__grid">
+      <AnimatedContent
+        className="featured-work__grid"
+        distance={56}
+        duration={0.95}
+        stagger={0.09}
+        scale={0.985}
+        ease="power3.out"
+        threshold={0.06}
+      >
         {PROJECTS.map((project) => (
-          <ProjectCard key={project.slug} project={project} className="fw-card-reveal" />
+          <ProjectCard key={project.slug} project={project} />
         ))}
-      </div>
+      </AnimatedContent>
     </section>
   );
 };

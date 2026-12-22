@@ -227,7 +227,7 @@ function buildWaveClipPath(
 }
 
 const INTERACTIVE_SKIP_SELECTOR =
-  'button, input, textarea, select, label, [role="button"], [role="tab"], .dx-btn, .process-track-outer, .testimonials-section, .polaroid-stage, .site-header, .mobile-menu, .blog-article-modal';
+  'button, input, textarea, select, label, [role="button"], [role="tab"], .dx-btn, .process-carousel-stage, .flex-carousel, .testimonials-section, .polaroid-stage, .site-header, .mobile-menu, .blog-article-modal, .contact-card';
 
 interface ActivePreview {
   path: string;

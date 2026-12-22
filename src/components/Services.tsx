@@ -1,42 +1,40 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SERVICES } from '../data/siteData';
 import { ArrowDownRightIcon } from './Icons';
+import AnimatedContent from './AnimatedContent';
 import './Services.css';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export const Services: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const sectionRef = useRef<HTMLElement | null>(null);
   const active = SERVICES[activeIndex];
 
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from('.services-card', {
-        y: 40,
-        opacity: 0,
-        duration: 0.9,
-        ease: 'expo.out',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 80%',
-          once: true,
-        },
-      });
-    }, el);
-
-    return () => ctx.revert();
-  }, []);
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      setActiveIndex((idx + 1) % SERVICES.length);
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      setActiveIndex((idx - 1 + SERVICES.length) % SERVICES.length);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      setActiveIndex(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      setActiveIndex(SERVICES.length - 1);
+    }
+  };
 
   return (
-    <section className="services-section" ref={sectionRef} id="services">
-      <div className="services-card">
+    <section className="services-section" id="services">
+      <AnimatedContent
+        className="services-card"
+        distance={54}
+        duration={0.92}
+        scale={0.985}
+        ease="expo.out"
+        threshold={0.1}
+      >
         <div className="services-card__top">
           <p className="eyebrow services-card__eyebrow">[ What we do ]</p>
           <h2 className="t-section-h1 services-card__heading">
@@ -54,14 +52,16 @@ export const Services: React.FC = () => {
                   type="button"
                   role="tab"
                   aria-selected={isActive}
+                  tabIndex={isActive ? 0 : -1}
                   className={`t-service-h4 services-nav__btn${isActive ? ' services-nav__btn--active' : ''}`}
                   onClick={() => setActiveIndex(idx)}
+                  onKeyDown={(e) => handleKeyDown(e, idx)}
                   onMouseEnter={() => {
                     if (window.innerWidth > 1024) setActiveIndex(idx);
                   }}
                 >
                   <span className="services-nav__dash" aria-hidden="true" />
-                  <span>{service.title}</span>
+                  <span className="services-nav__label">{service.title}</span>
                 </button>
               );
             })}
@@ -79,7 +79,7 @@ export const Services: React.FC = () => {
               />
             ))}
             <div className="services-media__caption" key={active.id}>
-              {active.caption}
+              <span className="services-media__caption-text">{active.caption}</span>
             </div>
           </div>
 
@@ -88,8 +88,12 @@ export const Services: React.FC = () => {
               <p className="t-body services-details__desc">{active.description}</p>
 
               <div className="services-chips">
-                {active.tags.map((tag) => (
-                  <span key={tag} className="services-chip">
+                {active.tags.map((tag, tagIdx) => (
+                  <span
+                    key={tag}
+                    className="services-chip"
+                    style={{ '--chip-index': tagIdx } as React.CSSProperties}
+                  >
                     {tag}
                   </span>
                 ))}
@@ -97,7 +101,11 @@ export const Services: React.FC = () => {
             </div>
 
             <div className="services-price-row">
-              <span className="services-price">{active.price}</span>
+              <div className="services-price-slot">
+                <span className="services-price" key={active.id}>
+                  {active.price}
+                </span>
+              </div>
               <Link to={`/services#${active.id}`} className="dx-btn dx-btn--dark">
                 <span>Explore</span>
                 <span className="dx-btn__icon">
@@ -109,7 +117,7 @@ export const Services: React.FC = () => {
             </div>
           </div>
         </div>
-      </div>
+      </AnimatedContent>
     </section>
   );
 };

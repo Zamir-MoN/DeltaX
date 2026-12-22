@@ -1,44 +1,18 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FAQS } from '../data/siteData';
 import { ArrowDownRightIcon, PlusIcon } from './Icons';
+import AnimatedContent from './AnimatedContent';
 import './FAQ.css';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export const FAQ: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const ref = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from('.faq-reveal', {
-        y: 30,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.08,
-        ease: 'expo.out',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 78%',
-          once: true,
-        },
-      });
-    }, el);
-
-    return () => ctx.revert();
-  }, []);
 
   return (
-    <section className="faq-section" ref={ref} id="faq">
+    <section className="faq-section" id="faq">
       <div className="container">
         <div className="faq-grid">
-          <div className="faq-left faq-reveal">
+          <AnimatedContent className="faq-left" distance={40} duration={0.85} stagger={0.08} ease="expo.out" threshold={0.1}>
             <p className="eyebrow">[ FAQ's ]</p>
             <h2 className="t-faq-h2">
               Need
@@ -57,9 +31,9 @@ export const FAQ: React.FC = () => {
                 </span>
               </span>
             </Link>
-          </div>
+          </AnimatedContent>
 
-          <div className="faq-list faq-reveal">
+          <AnimatedContent className="faq-list" distance={36} duration={0.8} stagger={0.06} ease="power3.out" threshold={0.08}>
             {FAQS.map((item, idx) => {
               const isOpen = openIndex === idx;
               const panelId = `faq-panel-${item.number}`;
@@ -97,7 +71,7 @@ export const FAQ: React.FC = () => {
                 </div>
               );
             })}
-          </div>
+          </AnimatedContent>
         </div>
       </div>
     </section>

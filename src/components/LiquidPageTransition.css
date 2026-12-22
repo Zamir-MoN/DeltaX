@@ -15,17 +15,23 @@
 }
 
 /* Keep GSAP-animated elements visible immediately during live swipe preview */
+.liquid-incoming-page .animated-content,
+.liquid-incoming-page .animated-content > *,
 .liquid-incoming-page .hero__eyebrow,
 .liquid-incoming-page .hero__headline-inner,
 .liquid-incoming-page .hero__description,
 .liquid-incoming-page .hero__cta,
 .liquid-incoming-page .hero__meta-bar > *,
 .liquid-incoming-page .hero__wordmark-anim,
+.liquid-incoming-page .hero__char,
 .liquid-incoming-page .hero__wordmark-wrap,
+.liquid-incoming-page .site-footer__char,
+.liquid-incoming-page .mask-rise__char,
 .liquid-incoming-page .about-reveal,
 .liquid-incoming-page .studio-intro__reveal,
 .liquid-incoming-page .fw-head-reveal,
 .liquid-incoming-page .fw-card-reveal {
+  visibility: visible !important;
   opacity: 1 !important;
   transform: none !important;
 }

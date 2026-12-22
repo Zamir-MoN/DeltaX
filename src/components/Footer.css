@@ -112,6 +112,8 @@
 }
 
 .site-footer__wordmark {
+  display: inline-flex;
+  align-items: baseline;
   font-family: var(--font-display);
   font-size: clamp(68px, 24.5vw, 355px);
   font-weight: 600;
@@ -120,6 +122,25 @@
   color: var(--bg-page);
   white-space: nowrap;
   user-select: none;
+  pointer-events: none;
+  overflow: hidden;
+  padding-top: 0.09em;
+  margin-top: -0.09em;
+  padding-bottom: 0.018em;
+  margin-bottom: -0.018em;
+  padding-right: 0.06em;
+  margin-right: -0.06em;
+}
+
+.site-footer__char {
+  display: inline-block;
+  pointer-events: none;
+}
+
+.site-footer__space {
+  display: inline-block;
+  width: 0.14em;
+  pointer-events: none;
 }
 
 .site-footer__reg {

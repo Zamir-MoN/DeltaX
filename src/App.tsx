@@ -15,6 +15,7 @@ import { StudioPage } from './pages/StudioPage';
 import { BlogsPage } from './pages/BlogsPage';
 import { ContactPage } from './pages/ContactPage';
 import { LegalPage } from './pages/LegalPage';
+import { scrollToElement, scrollToTopInstant, setLenisInstance } from './utils/smoothScroll';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -31,22 +32,32 @@ const ScrollManager: React.FC = () => {
       smoothWheel: true,
     });
 
+    setLenisInstance(lenis);
     lenis.on('scroll', ScrollTrigger.update);
     const raf = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
 
     return () => {
+      setLenisInstance(null);
       gsap.ticker.remove(raf);
       lenis.destroy();
     };
   }, []);
 
   useEffect(() => {
+    let timer = 0;
     if (!hash) {
-      window.scrollTo(0, 0);
+      scrollToTopInstant();
+      timer = window.setTimeout(() => ScrollTrigger.refresh(), 80);
+    } else {
+      const id = hash.replace('#', '');
+      timer = window.setTimeout(() => {
+        scrollToElement(id, -108);
+        ScrollTrigger.refresh();
+      }, 90);
     }
-    ScrollTrigger.refresh();
+    return () => window.clearTimeout(timer);
   }, [pathname, hash]);
 
   return null;

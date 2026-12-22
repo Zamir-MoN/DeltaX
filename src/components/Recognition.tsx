@@ -1,11 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PROJECTS, RECOGNITION } from '../data/siteData';
+import AnimatedContent from './AnimatedContent';
 import './Recognition.css';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const PREVIEW_ITEMS = RECOGNITION.map((row) => {
   const proj = PROJECTS.find((p) => p.slug === row.slug);
@@ -18,7 +15,6 @@ const PREVIEW_ITEMS = RECOGNITION.map((row) => {
 });
 
 export const Recognition: React.FC = () => {
-  const ref = useRef<HTMLElement | null>(null);
   const tableRef = useRef<HTMLDivElement | null>(null);
   const previewRef = useRef<HTMLDivElement | null>(null);
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
@@ -34,28 +30,6 @@ export const Recognition: React.FC = () => {
     visible: false,
     raf: 0,
   });
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from('.rec-reveal', {
-        y: 26,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.06,
-        ease: 'expo.out',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 80%',
-          once: true,
-        },
-      });
-    }, el);
-
-    return () => ctx.revert();
-  }, []);
 
   useEffect(() => {
     const preview = previewRef.current;
@@ -87,27 +61,41 @@ export const Recognition: React.FC = () => {
     return () => cancelAnimationFrame(m.raf);
   }, []);
 
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === 'touch') return;
+  const syncPointer = (e: React.PointerEvent, snap: boolean) => {
     const table = tableRef.current;
     if (!table) return;
     const rect = table.getBoundingClientRect();
     const nx = e.clientX - rect.left;
     const ny = e.clientY - rect.top;
     const m = motionRef.current;
-    if (!m.visible) {
-      m.x = nx;
-      m.y = ny;
-    }
     m.targetX = nx;
     m.targetY = ny;
+    if (snap) {
+      m.x = nx;
+      m.y = ny;
+      m.rot = m.targetRot;
+      m.scale = 0.86;
+      const preview = previewRef.current;
+      if (preview) {
+        preview.style.transform = `translate3d(${m.x}px, ${m.y}px, 0) translate(-50%, -50%) rotate(${m.rot.toFixed(2)}deg) scale(${m.scale.toFixed(3)})`;
+      }
+    }
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch') return;
+    const m = motionRef.current;
+    const wasHidden = !m.visible;
+    syncPointer(e, wasHidden);
     m.visible = true;
   };
 
   const handleRowEnter = (idx: number, e: React.PointerEvent<HTMLAnchorElement>) => {
     if (e.pointerType === 'touch') return;
     const m = motionRef.current;
+    const wasHidden = !m.visible;
     m.targetRot = PREVIEW_ITEMS[idx].tiltBase;
+    syncPointer(e, wasHidden);
     m.visible = true;
     setActiveIdx(idx);
   };
@@ -118,21 +106,22 @@ export const Recognition: React.FC = () => {
   };
 
   return (
-    <section className="recognition-section" ref={ref} id="recognition">
+    <section className="recognition-section" id="recognition">
       <div className="container">
-        <div className="recognition-header">
+        <AnimatedContent className="recognition-header" distance={36} duration={0.85} stagger={0.08} ease="expo.out" threshold={0.1}>
           <div className="recognition-header__left">
-            <p className="eyebrow rec-reveal">[ Recognition &amp; press ]</p>
-            <h2 className="t-section-h2 rec-reveal">
+            <p className="eyebrow">[ Recognition &amp; press ]</p>
+            <h2 className="t-section-h2">
               We don’t chase awards<span className="accent-dot">.</span>
             </h2>
           </div>
 
-          <p className="t-mono recognition-header__note rec-reveal">
+          <p className="t-mono recognition-header__note">
             Sample entries — replace with yours
           </p>
-        </div>
+        </AnimatedContent>
 
+        <AnimatedContent distance={40} duration={0.85} ease="power3.out" threshold={0.08}>
         <div
           className="recognition-table"
           role="table"
@@ -152,7 +141,7 @@ export const Recognition: React.FC = () => {
             <Link
               key={row.project}
               to={row.slug ? `/work/${row.slug}` : '/work'}
-              className={`recognition-row recognition-row--link rec-reveal${
+              className={`recognition-row recognition-row--link${
                 activeIdx === idx ? ' recognition-row--active' : ''
               }`}
               role="row"
@@ -211,6 +200,7 @@ export const Recognition: React.FC = () => {
             </div>
           </div>
         </div>
+        </AnimatedContent>
       </div>
     </section>
   );
